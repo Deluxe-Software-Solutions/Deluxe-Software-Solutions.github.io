@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebulume: Orb Merge Puzzle | Deluxe Software Solutions</title>
+<meta name="description" content="Nebulume is a glowing orb-merge puzzle. Merge orbs, chain Surges for triple points and climb to the legendary Nebulume orb. Coming soon to Google Play and the App Store.">
+<meta name="theme-color" content="#07060f">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="apple-touch-icon" href="../assets/nebulume/icon.png">
+<meta property="og:title" content="Nebulume: Orb Merge Puzzle">
+<meta property="og:description" content="Merge glowing orbs, chain Surges and climb to the legendary Nebulume orb.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://deluxe-software-solutions.github.io/assets/nebulume/icon.png">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #07060f; --bg2: #0c0a1a; --panel: rgba(255,255,255,.035); --panel-hi: rgba(255,255,255,.06); --line: rgba(255,255,255,.09);
+    --text: #f4f2ff; --muted: #9d98c2; --accent: #a99bff; --accent2: #5ee7ff; --accent3: #ff7ad9;
+    --grad: linear-gradient(100deg, #5ee7ff 0%, #a99bff 48%, #ff7ad9 100%);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: var(--accent2); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .aurora i { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .5; }
+  .aurora .a1 { width: 620px; height: 620px; left: -160px; top: -200px; background: #4b35e8; animation: drift 24s ease-in-out infinite; }
+  .aurora .a2 { width: 520px; height: 520px; right: -140px; top: 18%; background: #0aa9c9; opacity: .32; animation: drift 30s ease-in-out infinite reverse; }
+  .aurora .a3 { width: 560px; height: 560px; left: 30%; bottom: -260px; background: #c2339a; opacity: .28; animation: drift 34s ease-in-out infinite; }
+  @keyframes drift { 0%,100% { transform: translate(0,0) } 50% { transform: translate(60px, 40px) } }
+  .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0, transparent 62%); mask-image: radial-gradient(ellipse at 50% 0%, #000 0, transparent 62%); opacity: .55; }
+
+  header.top { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); background: rgba(7,6,15,.6); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .brand { display: flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; font-weight: 700; white-space: nowrap; }
+  .brand img { width: 32px; height: 32px; filter: drop-shadow(0 0 10px rgba(169,155,255,.6)); }
+  nav { display: flex; align-items: center; gap: 6px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: .94rem; font-weight: 500; padding: 8px 14px; border-radius: 999px; transition: color .15s, background .15s; }
+  nav a:hover { color: var(--text); background: var(--panel-hi); }
+  nav a.pill { color: var(--text); border: 1px solid var(--line); background: var(--panel); }
+
+  .hero { padding: 84px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .appicon { width: 92px; height: 92px; border-radius: 22px; box-shadow: 0 14px 40px -10px rgba(120,100,255,.7); margin-bottom: 22px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+  .eyebrow b { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 12px var(--accent2); animation: pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+  h1 { margin: 22px 0 16px; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.03; letter-spacing: -.035em; font-weight: 800; }
+  .grad { background: var(--grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 8s ease-in-out infinite; }
+  @keyframes shimmer { 0%,100% { background-position: 0% 50% } 50% { background-position: 100% 50% } }
+  .lede { max-width: 520px; margin: 0 0 30px; color: var(--muted); font-size: clamp(1.05rem, 2.2vw, 1.2rem); }
+  .stores { display: flex; gap: 12px; flex-wrap: wrap; }
+  .badge { padding: 11px 18px; border: 1px dashed rgba(169,155,255,.45); border-radius: 14px; color: var(--muted); font-size: .85rem; line-height: 1.3; background: var(--panel); }
+  .badge b { display: block; color: var(--text); font-size: 1.02rem; }
+  .shots { display: flex; gap: 14px; justify-content: center; }
+  .phone { flex: 1; max-width: 190px; border-radius: 26px; padding: 4px; background: linear-gradient(160deg, var(--accent), var(--accent2)); box-shadow: 0 24px 50px -16px rgba(0,0,0,.7); }
+  .phone img { border-radius: 22px; width: 100%; height: auto; aspect-ratio: 9/16; object-fit: cover; }
+  .phone:nth-child(2) { transform: translateY(34px); }
+
+  section { padding: 84px 0; }
+  .alt { background: var(--bg2); }
+  .kicker { color: var(--accent2); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px; }
+  h2 { margin: 0 0 14px; font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.08; letter-spacing: -.028em; font-weight: 780; }
+  .sub { color: var(--muted); max-width: 620px; margin: 0 0 44px; font-size: 1.06rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 26px; transition: transform .25s ease, border-color .25s; }
+  .card:hover { transform: translateY(-4px); border-color: rgba(169,155,255,.4); }
+  .card h3 { margin: 0 0 8px; font-size: 1.15rem; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: .97rem; }
+  .num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; margin-bottom: 14px; font-weight: 800; color: #07060f; background: var(--grad); }
+
+  .ladder { display: grid; grid-template-columns: repeat(7, 1fr); gap: 18px 10px; }
+  .orbname { text-align: center; font-size: .82rem; color: var(--muted); }
+  .orbname i { display: block; width: 48px; height: 48px; margin: 0 auto 8px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff 0, hsl(var(--h) 90% 66%) 28%, hsl(var(--h) 80% 48%) 70%, hsl(var(--h) 80% 28%) 100%);
+    box-shadow: 0 0 22px hsl(var(--h) 90% 55% / .55); transform: scale(var(--s)); }
+  .orbname.top { color: var(--text); font-weight: 700; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .list li { position: relative; padding-left: 26px; color: var(--muted); }
+  .list li b { color: var(--text); font-weight: 650; }
+  .list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--accent2) 40%, var(--accent)); }
+
+  .gallery { display: flex; gap: 16px; overflow-x: auto; padding: 8px 4px 20px; scroll-snap-type: x mandatory; }
+  .gallery .phone { flex: 0 0 200px; max-width: none; scroll-snap-align: start; }
+  .gallery .phone:nth-child(2) { transform: none; }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 4px 20px; margin-bottom: 12px; }
+  summary { cursor: pointer; padding: 14px 0; font-weight: 650; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent2); font-size: 1.3rem; line-height: 1; }
+  details[open] summary::after { content: "\2212"; }
+  details p { margin: 0 0 16px; color: var(--muted); }
+
+  .cta { text-align: center; padding: 72px 24px; border: 1px solid var(--line); border-radius: 32px; background: radial-gradient(ellipse at 50% 0%, rgba(169,155,255,.22), transparent 60%), var(--panel); }
+  .cta .stores { justify-content: center; margin-top: 24px; }
+  .btn { display: inline-flex; padding: 14px 28px; border-radius: 14px; font-weight: 650; text-decoration: none; background: var(--grad); color: #07060f; box-shadow: 0 10px 34px -8px rgba(169,155,255,.7); margin-top: 8px; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 44px; color: var(--muted); font-size: .9rem; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  footer .fb { display: flex; align-items: center; gap: 10px; }
+  footer .fb img { width: 24px; height: 24px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--text); }
+
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 920px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; gap: 56px; }
+    .appicon { margin-left: auto; margin-right: auto; }
+    .lede { margin-left: auto; margin-right: auto; }
+    .stores { justify-content: center; }
+    .cards { grid-template-columns: 1fr; }
+    .two { grid-template-columns: 1fr; }
+    .ladder { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 560px) {
+    nav a:not(.pill) { display: none; }
+    .brand { font-size: .95rem; }
+    .ladder { grid-template-columns: repeat(3, 1fr); }
+    .phone:nth-child(3) { display: none; }
+    section { padding: 64px 0; }
+    .hero { padding: 56px 0 56px; }
+    .cta { padding: 52px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aurora i, .grad, .eyebrow b { animation: none; }
+    html { scroll-behavior: auto; }
+    .card, .btn { transition: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><div class="grid-bg"></div><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Deluxe Software Solutions</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#orbs">Orbs</a>
+      <a href="#faq">FAQ</a>
+      <a class="pill" href="../">All games</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="appicon" src="../assets/nebulume/icon.png" alt="Nebulume app icon" width="92" height="92">
+        <span class="eyebrow"><b></b>Coming soon &middot; iPhone and Android</span>
+        <h1>Merge the glow.<br><span class="grad">Chain the light.</span></h1>
+        <p class="lede">Nebulume is a glowing orb-merge puzzle. Drop orbs, match two to fuse them into the next tier, chain merges into a Surge for triple points and climb to the legendary Nebulume orb.</p>
+        <div class="stores">
+          <div class="badge">Coming soon<b>Google Play</b></div>
+          <div class="badge">Coming soon<b>App Store</b></div>
+        </div>
+      </div>
+      <div class="shots" aria-label="Screenshots of Nebulume">
+        <div class="phone"><img src="../assets/nebulume/shot-menu.jpg" alt="Nebulume main menu" width="405" height="720"></div>
+        <div class="phone"><img src="../assets/nebulume/shot-game.jpg" alt="Nebulume gameplay with a combo" width="405" height="720"></div>
+        <div class="phone"><img src="../assets/nebulume/shot-daily.jpg" alt="Nebulume daily challenge" width="405" height="720"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">How it plays</p>
+        <h2>One tap. One more run.</h2>
+        <p class="sub">The rules fit in a sentence, and the physics do the rest.</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal"><span class="num">1</span><h3>Aim and drop</h3><p>Slide to aim and tap to drop an orb into the well. Real physics: orbs roll, bounce and settle.</p></div>
+        <div class="card reveal"><span class="num">2</span><h3>Match to merge</h3><p>Two orbs of the same kind fuse into the next tier. Chain merges for combos and fill the Surge meter.</p></div>
+        <div class="card reveal"><span class="num">3</span><h3>Surge for triple points</h3><p>A full meter triggers a Surge: every point is tripled. Climb all 14 orbs, from Spark to Nebulume.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="features">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">Features</p>
+        <h2>Easy to learn, hard to put down</h2>
+        <p class="sub">Quick runs, a fresh challenge every day and plenty to collect.</p>
+      </div>
+      <div class="two">
+        <div class="card reveal">
+          <h3>Ways to play</h3>
+          <ul class="list">
+            <li><b>Classic:</b> play until the well fills up.</li>
+            <li><b>Daily challenge:</b> a new mission and a new twist every day, the same for every player. Low gravity, bouncy orbs, heavy rain and more.</li>
+            <li><b>Zen:</b> no game over, just merge and relax.</li>
+            <li><b>Time Attack:</b> score as much as you can in two minutes.</li>
+            <li><b>Weekly goals:</b> three new goals every week, with power-ups and a chest as rewards.</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Make it yours</h3>
+          <ul class="list">
+            <li><b>Five power-ups:</b> Swap, Bomb, Upgrade, Shake and Undo.</li>
+            <li><b>11 orb skins:</b> Neon, Glass, Crystal, Pixel, Candy, Planet, Magma, Hologram, Chrome, Galaxy and Sketch.</li>
+            <li><b>100+ achievements</b> across 12 themed pages, and stats for every run.</li>
+            <li><b>Daily gift:</b> a free power-up every day you play, bigger with a streak.</li>
+            <li><b>Accessibility:</b> vibration, sound and music options, a Low FX mode and orb numbers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="orbs">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">The ladder</p>
+        <h2>Fourteen orbs to discover</h2>
+        <p class="sub">Every orb has its own colour and a story in your collection. How far up can you climb?</p>
+      </div>
+      <div class="ladder reveal" id="ladder"></div>
+    </div>
+  </section>
+
+  <section class="alt" id="gallery">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">Screenshots</p>
+        <h2>A look inside</h2>
+      </div>
+      <div class="gallery reveal">
+        <div class="phone"><img src="../assets/nebulume/shot-menu.jpg" alt="Main menu" loading="lazy" width="405" height="720"></div>
+        <div class="phone"><img src="../assets/nebulume/shot-game.jpg" alt="Gameplay" loading="lazy" width="405" height="720"></div>
+        <div class="phone"><img src="../assets/nebulume/shot-daily.jpg" alt="Daily challenge" loading="lazy" width="405" height="720"></div>
+        <div class="phone"><img src="../assets/nebulume/shot-skins.jpg" alt="Orb skins" loading="lazy" width="405" height="720"></div>
+        <div class="phone"><img src="../assets/nebulume/shot-weekly.jpg" alt="Weekly goals" loading="lazy" width="405" height="720"></div>
+        <div class="phone"><img src="../assets/nebulume/shot-modes.jpg" alt="Game modes" loading="lazy" width="405" height="720"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">FAQ</p>
+        <h2>Questions and answers</h2>
+      </div>
+      <div class="reveal">
+        <details><summary>Is Nebulume free?</summary><p>Yes. It is free to play, with optional rewarded ads (watch one to continue a run or refill a power-up). A one-time purchase removes the ads between runs, and an optional skin pack unlocks extra orb looks.</p></details>
+        <details><summary>When does it come out?</summary><p>Nebulume is coming soon to Google Play and the App Store. This page will link to the stores as soon as it is live.</p></details>
+        <details><summary>Do I need an account or an internet connection?</summary><p>No account is needed. You can play offline; ads need a connection to load.</p></details>
+        <details><summary>What data does it collect?</summary><p>Analytics and personalised ads stay off until you agree in the consent screen, and you can change your choice later in Settings. Read the <a href="https://robertHajbok.github.io/nebulume-privacy/">privacy policy</a> for the details.</p></details>
+        <details><summary>Which languages are supported?</summary><p>The game is in English for now.</p></details>
+        <details><summary>I found a bug or have an idea</summary><p>Write to <a href="mailto:hajbok.robert@gmail.com">hajbok.robert@gmail.com</a>. We read everything.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="cta reveal">
+        <p class="kicker">Nebulume</p>
+        <h2>Ready to light it up?</h2>
+        <p class="sub" style="margin:0 auto">Coming soon to iPhone and Android.</p>
+        <div class="stores">
+          <div class="badge">Coming soon<b>Google Play</b></div>
+          <div class="badge">Coming soon<b>App Store</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="fb"><img src="../assets/logo.svg" alt="" width="24" height="24">&copy; 2026 Deluxe Software Solutions SRL. All rights reserved.</span>
+    <span><a href="../">All games</a> &middot; <a href="https://robertHajbok.github.io/nebulume-privacy/">Privacy policy</a> &middot; <a href="mailto:hajbok.robert@gmail.com">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var names = ['Spark','Glimmer','Ember','Flare','Blaze','Nova','Pulsar','Quasar','Eclipse','Aurora','Halo','Prism','Hypernova','Nebulume'];
+  var hues = [190,150,95,52,30,8,332,295,262,235,200,165,75,45];
+  var host = document.getElementById('ladder');
+  names.forEach(function (n, i) {
+    var d = document.createElement('div');
+    d.className = 'orbname' + (i === names.length - 1 ? ' top' : '');
+    var orb = document.createElement('i');
+    orb.style.setProperty('--h', hues[i]);
+    orb.style.setProperty('--s', (0.62 + i * 0.03).toFixed(2));
+    d.appendChild(orb);
+    d.appendChild(document.createTextNode(n));
+    host.appendChild(d);
+  });
+
+  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function check() {
+    var limit = window.innerHeight * 0.92;
+    els = els.filter(function (e) {
+      if (e.getBoundingClientRect().top < limit) { e.classList.add('in'); return false; }
+      return true;
+    });
+    if (!els.length) { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); }
+  }
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  window.addEventListener('load', check);
+  check();
+  setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); els = []; }, 6000);
+})();
+</script>
+</body>
+</html>
