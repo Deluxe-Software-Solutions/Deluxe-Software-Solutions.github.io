@@ -5,12 +5,11 @@
       <stop offset=".55" stop-color="#a99bff"/>
       <stop offset="1" stop-color="#ff7ad9"/>
     </linearGradient>
-    <radialGradient id="o" cx=".35" cy=".3" r=".8">
-      <stop offset="0" stop-color="#fff"/>
-      <stop offset=".35" stop-color="#5ee7ff"/>
-      <stop offset="1" stop-color="#a99bff"/>
-    </radialGradient>
   </defs>
-  <path fill="url(#g)" fill-rule="evenodd" d="M14 12h17a20 20 0 0 1 0 40H14V12zm10 10v20h7a10 10 0 0 0 0-20h-7z"/>
-  <circle cx="49" cy="15" r="6" fill="url(#o)"/>
+  <path fill="url(#g)" d="M17 10H47C56 10 63 21 63 36C63 47 58 54 52 54C47 54 44.5 49.5 41 44H23C19.5 49.5 17 54 12 54C6 54 1 47 1 36C1 21 8 10 17 10Z"/>
+  <g fill="none" stroke="#07060f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 19L14 28L23 37"/>
+    <path d="M41 19L50 28L41 37"/>
+    <path d="M36 16L28 40"/>
+  </g>
 </svg>
