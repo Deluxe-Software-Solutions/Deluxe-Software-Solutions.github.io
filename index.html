@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deluxe Software Solutions</title>
+<meta name="description" content="Deluxe Software Solutions SRL makes mobile games. Home of Nebulume, a neon orb-merge puzzle.">
+<style>
+  :root {
+    --bg: #12101f; --card: #1b1830; --text: #ece9ff; --muted: #a8a3c9; --accent: #a99bff; --accent2: #5ee7ff; --line: #3a3560;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f4ff; --card: #ffffff; --text: #1d1a33; --muted: #5d5883; --accent: #5b45e0; --accent2: #0a8fb0; --line: #d9d4f2; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 64px 0 32px; text-align: center; }
+  .orb { width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff 0, var(--accent2) 22%, var(--accent) 60%, #2b1f7a 100%);
+    box-shadow: 0 0 40px 6px color-mix(in srgb, var(--accent) 55%, transparent); }
+  h1 { margin: 0 0 8px; font-size: 2rem; line-height: 1.2; }
+  .tag { margin: 0; color: var(--muted); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin: 20px 0; }
+  h2 { margin: 0 0 8px; font-size: 1.25rem; }
+  p { margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--accent); }
+  address { font-style: normal; }
+  footer { padding: 24px 0 48px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="orb" aria-hidden="true"></div>
+    <h1>Deluxe Software Solutions</h1>
+    <p class="tag">We make mobile games.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Nebulume</h2>
+      <p>Our first game: a neon orb-merge puzzle. Drop glowing orbs, merge matching pairs, chain Surges and climb to the legendary Nebulume orb. Play a classic run, take on the daily challenge, or relax in Zen mode.</p>
+      <p>Coming soon to Google Play and the App Store.</p>
+      <p><a href="https://robertHajbok.github.io/nebulume-privacy/">Nebulume privacy policy</a></p>
+    </section>
+
+    <section>
+      <h2>About</h2>
+      <p>Deluxe Software Solutions SRL is a small software company based in Romania. We build games that are quick to pick up, good to look at, and respectful of players' time and data.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Support and business enquiries: <a href="mailto:hajbok.robert@gmail.com">hajbok.robert@gmail.com</a></p>
+      <address>
+        Deluxe Software Solutions SRL<br>
+        Nojorid 18A<br>
+        Bihor, Romania
+      </address>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Deluxe Software Solutions SRL</footer>
+</div>
+</body>
+</html>
