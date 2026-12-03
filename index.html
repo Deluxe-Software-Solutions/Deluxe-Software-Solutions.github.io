@@ -3,163 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deluxe Software Solutions</title>
+<title>Deluxe Software Solutions | Polished software and mobile games</title>
 <meta name="description" content="Deluxe Software Solutions SRL builds polished software, including a growing collection of mobile games for iPhone and Android.">
+<link rel="canonical" href="https://deluxe-software-solutions.github.io/">
 <meta name="theme-color" content="#07060f">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="apple-touch-icon" href="assets/logo-512.png">
+<meta property="og:site_name" content="Deluxe Software Solutions">
 <meta property="og:title" content="Deluxe Software Solutions">
 <meta property="og:description" content="Polished software, including a growing collection of mobile games.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://deluxe-software-solutions.github.io/">
 <meta property="og:image" content="https://deluxe-software-solutions.github.io/assets/og-image.png">
-<style>
-  :root {
-    color-scheme: dark;
-    --bg: #07060f; --bg2: #0c0a1a; --panel: rgba(255,255,255,.035); --panel-hi: rgba(255,255,255,.06); --line: rgba(255,255,255,.09);
-    --text: #f4f2ff; --muted: #9d98c2; --accent: #a99bff; --accent2: #5ee7ff; --accent3: #ff7ad9;
-    --grad: linear-gradient(100deg, #5ee7ff 0%, #a99bff 48%, #ff7ad9 100%);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--bg); }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  a { color: var(--accent2); }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-  /* Ambient background */
-  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-  .aurora i { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .5; }
-  .aurora .a1 { width: 620px; height: 620px; left: -160px; top: -200px; background: #4b35e8; animation: drift 24s ease-in-out infinite; }
-  .aurora .a2 { width: 520px; height: 520px; right: -140px; top: 18%; background: #0aa9c9; opacity: .32; animation: drift 30s ease-in-out infinite reverse; }
-  .aurora .a3 { width: 560px; height: 560px; left: 30%; bottom: -260px; background: #c2339a; opacity: .28; animation: drift 34s ease-in-out infinite; }
-  @keyframes drift { 0%,100% { transform: translate(0,0) } 50% { transform: translate(60px, 40px) } }
-  .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0, transparent 62%); mask-image: radial-gradient(ellipse at 50% 0%, #000 0, transparent 62%); opacity: .55; }
-
-  /* Header */
-  header.top { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
-    background: rgba(7,6,15,.6); border-bottom: 1px solid var(--line); }
-  .bar { display: flex; align-items: center; justify-content: space-between; height: 66px; }
-  .brand { display: flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .005em; white-space: nowrap; }
-  .brand img { width: 32px; height: 32px; filter: drop-shadow(0 0 10px rgba(169,155,255,.6)); }
-  nav { display: flex; align-items: center; gap: 6px; }
-  nav a { color: var(--muted); text-decoration: none; font-size: .94rem; font-weight: 500; padding: 8px 14px; border-radius: 999px; transition: color .15s, background .15s; }
-  nav a:hover { color: var(--text); background: var(--panel-hi); }
-  nav a.pill { color: var(--text); border: 1px solid var(--line); background: var(--panel); }
-
-  /* Hero */
-  .hero { position: relative; padding: 120px 0 104px; text-align: center; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(8px); }
-  .eyebrow b { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 12px var(--accent2); }
-  h1 { margin: 26px auto 22px; max-width: 15ch; font-size: clamp(2.8rem, 8.4vw, 5.6rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; }
-  .grad { background: var(--grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 8s ease-in-out infinite; }
-  @keyframes shimmer { 0%,100% { background-position: 0% 50% } 50% { background-position: 100% 50% } }
-  .lede { max-width: 600px; margin: 0 auto 36px; color: var(--muted); font-size: clamp(1.05rem, 2.2vw, 1.25rem); }
-  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 14px; font-weight: 650; text-decoration: none; transition: transform .15s ease, box-shadow .2s ease, background .2s; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn.primary { background: var(--grad); color: #07060f; box-shadow: 0 10px 34px -8px rgba(169,155,255,.7); }
-  .btn.primary:hover { box-shadow: 0 14px 44px -8px rgba(94,231,255,.7); }
-  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--panel); backdrop-filter: blur(8px); }
-  .btn.ghost:hover { background: var(--panel-hi); }
-  .stats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 64px; }
-  .stat { min-width: 168px; padding: 18px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); backdrop-filter: blur(10px); }
-  .stat b { display: block; font-size: 1.9rem; line-height: 1.1; letter-spacing: -.02em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .stat span { color: var(--muted); font-size: .88rem; }
-
-  /* Sections */
-  section { padding: 96px 0; position: relative; }
-  .kicker { color: var(--accent2); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px; }
-  h2 { margin: 0 0 14px; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; letter-spacing: -.028em; font-weight: 780; }
-  .sub { color: var(--muted); max-width: 620px; margin: 0 0 48px; font-size: 1.08rem; }
-
-  /* Game tiles */
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .tile { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; backdrop-filter: blur(10px); }
-  .tile::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; pointer-events: none; }
-  .tile:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -28px rgba(120,100,255,.55); }
-  .tile:hover::before { opacity: 1; }
-  .tile .media { overflow: hidden; border-bottom: 1px solid var(--line); }
-  .tile img.cover { width: 100%; height: auto; aspect-ratio: 800/390; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .tile:hover img.cover { transform: scale(1.06); }
-  .tile .body { padding: 22px 24px 26px; display: flex; flex-direction: column; flex: 1; }
-  .tile h3 { margin: 0 0 8px; font-size: 1.3rem; letter-spacing: -.01em; }
-  .tile p { margin: 0 0 18px; color: var(--muted); font-size: .96rem; flex: 1; }
-  .tile .link { margin: -6px 0 18px; font-size: .88rem; flex: none; }
-  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tag { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: .78rem; color: var(--muted); background: rgba(255,255,255,.02); }
-  .tag.status { display: inline-flex; align-items: center; gap: 7px; border-color: rgba(94,231,255,.4); color: var(--accent2); font-weight: 600; }
-  .tag.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; animation: pulse 2.2s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
-  .tile.soon { border-style: dashed; background: transparent; align-items: center; justify-content: center; text-align: center; padding: 36px 24px; min-height: 280px; backdrop-filter: none; }
-  .tile.soon::before { display: none; }
-  .tile.soon:hover { transform: none; box-shadow: none; }
-  .tile.soon img { width: 60px; height: 60px; opacity: .6; margin-bottom: 16px; }
-  .tile.soon h3 { color: var(--muted); }
-  .tile.soon p { flex: none; margin: 0; }
-
-  /* Principles (bento) */
-  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
-  .card { position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 30px; backdrop-filter: blur(10px); }
-  .card.wide { grid-column: span 3; }
-  .card.third { grid-column: span 2; }
-  .card::after { content: ""; position: absolute; width: 220px; height: 220px; right: -70px; top: -90px; border-radius: 50%; background: radial-gradient(circle, rgba(169,155,255,.22), transparent 70%); pointer-events: none; }
-  .card .ico { width: 46px; height: 46px; border-radius: 14px; margin-bottom: 18px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(169,155,255,.28), rgba(94,231,255,.18)); border: 1px solid var(--line); }
-  .card .ico svg { width: 22px; height: 22px; stroke: var(--accent2); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .card h3 { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: -.01em; }
-  .card p { margin: 0; color: var(--muted); font-size: .98rem; }
-
-  /* About + contact */
-  .two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
-  .two p { color: var(--muted); margin: 0 0 14px; }
-  .facts { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 28px 30px; backdrop-filter: blur(10px); }
-  .facts dl { margin: 0; }
-  .facts dt { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; margin-top: 16px; }
-  .facts dt:first-child { margin-top: 0; }
-  .facts dd { margin: 3px 0 0; font-weight: 600; }
-  address { font-style: normal; }
-  .contactbox { position: relative; overflow: hidden; text-align: center; padding: 72px 24px; border: 1px solid var(--line); border-radius: 32px;
-    background: radial-gradient(ellipse at 50% 0%, rgba(169,155,255,.22), transparent 60%), var(--panel); backdrop-filter: blur(10px); }
-  .contactbox .sub { margin-left: auto; margin-right: auto; margin-bottom: 28px; }
-  .mail { display: inline-block; font-size: clamp(1.15rem, 3.6vw, 1.9rem); font-weight: 750; letter-spacing: -.01em; text-decoration: none; padding: 14px 28px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text); transition: border-color .2s, transform .2s; word-break: break-all; }
-  .mail:hover { border-color: var(--accent2); transform: translateY(-2px); }
-  .contactbox address { margin-top: 28px; color: var(--muted); }
-
-  footer { border-top: 1px solid var(--line); padding: 30px 0 44px; color: var(--muted); font-size: .9rem; }
-  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  footer .fb { display: flex; align-items: center; gap: 10px; }
-  footer .fb img { width: 24px; height: 24px; }
-
-  /* Scroll reveal (only when JS is on) */
-  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
-  .js .reveal.in { opacity: 1; transform: none; }
-
-  @media (max-width: 960px) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
-    .card.wide, .card.third { grid-column: span 6; }
-  }
-  @media (max-width: 860px) {
-    .two { grid-template-columns: 1fr; gap: 32px; }
-    section { padding: 72px 0; }
-    .hero { padding: 88px 0 80px; }
-  }
-  @media (max-width: 620px) {
-    .grid { grid-template-columns: 1fr; }
-    nav a:not(.pill) { display: none; }
-    .brand { font-size: .95rem; }
-    .stats { margin-top: 48px; }
-    .stat { flex: 1 1 140px; min-width: 0; padding: 14px 16px; }
-    .stat b { font-size: 1.5rem; }
-    .contactbox { padding: 52px 18px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .aurora i, .grad, .tag.status::before { animation: none; }
-    html { scroll-behavior: auto; }
-    .btn, .tile, .tile img.cover { transition: none; }
-    .js .reveal { opacity: 1; transform: none; transition: none; }
-  }
-</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deluxe Software Solutions">
+<meta name="twitter:description" content="Polished software, including a growing collection of mobile games.">
+<meta name="twitter:image" content="https://deluxe-software-solutions.github.io/assets/og-image.png">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://deluxe-software-solutions.github.io/#org","name":"Deluxe Software Solutions SRL","alternateName":"Deluxe Software Solutions","url":"https://deluxe-software-solutions.github.io/","logo":"https://deluxe-software-solutions.github.io/assets/logo-512.png","email":"hajbok.robert@gmail.com","address":{"@type":"PostalAddress","addressRegion":"Bihor","addressCountry":"RO"}},{"@type":"WebSite","name":"Deluxe Software Solutions","url":"https://deluxe-software-solutions.github.io/","publisher":{"@id":"https://deluxe-software-solutions.github.io/#org"}}]}</script>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -216,7 +78,7 @@
           <div class="body">
             <h3>Vesperwing</h3>
             <p>A one-finger flight game. Steer a murmuration of starlings up through a sky that darkens into night, and carry the last of the evening light to the dawn star.</p>
-            <p class="link"><a href="https://robertHajbok.github.io/vesperwing-privacy/">Privacy policy</a></p>
+            <p class="link"><a href="vesperwing/">Game page</a> &middot; <a href="https://robertHajbok.github.io/vesperwing-privacy/">Privacy policy</a></p>
             <div class="tags"><span class="tag status">Coming soon</span><span class="tag">Android</span><span class="tag">iOS</span></div>
           </div>
         </article>
@@ -225,7 +87,7 @@
           <div class="body">
             <h3>Bloomwright</h3>
             <p>A cozy, realistic flower-garden game. Plant, breed and arrange lifelike flowers that keep growing in real time, even while the game is closed.</p>
-            <p class="link"><a href="https://robertHajbok.github.io/bloomwright-privacy/">Privacy policy</a></p>
+            <p class="link"><a href="bloomwright/">Game page</a> &middot; <a href="https://robertHajbok.github.io/bloomwright-privacy/">Privacy policy</a></p>
             <div class="tags"><span class="tag status">Coming soon</span><span class="tag">Android</span><span class="tag">iOS</span></div>
           </div>
         </article>
@@ -234,7 +96,7 @@
           <div class="body">
             <h3>Escortia</h3>
             <p>A one-thumb neon arcade game. Steer the lead car and the whole convoy follows your path through a glowing night city: dodge traffic, chain near misses and hit the nitro.</p>
-            <p class="link"><a href="https://robertHajbok.github.io/escortia-privacy/">Privacy policy</a></p>
+            <p class="link"><a href="escortia/">Game page</a> &middot; <a href="https://robertHajbok.github.io/escortia-privacy/">Privacy policy</a></p>
             <div class="tags"><span class="tag status">Coming soon</span><span class="tag">Android</span><span class="tag">iOS</span></div>
           </div>
         </article>
@@ -243,6 +105,7 @@
           <div class="body">
             <h3>Wingsuit Simulator</h3>
             <p>A realistic wingsuit simulator for phones. Jump from real mountain summits, fly down valleys built from real terrain data, open your parachute and land on target.</p>
+            <p class="link"><a href="wingsuit-simulator/">Game page</a></p>
             <div class="tags"><span class="tag status">Coming soon</span><span class="tag">Android</span><span class="tag">iOS</span></div>
           </div>
         </article>
@@ -325,7 +188,7 @@
 <footer>
   <div class="wrap">
     <span class="fb"><img src="assets/logo.svg" alt="" width="24" height="24">&copy; 2026 Deluxe Software Solutions SRL. All rights reserved.</span>
-    <span>Each game's privacy policy is linked from its card above.</span>
+    <span class="links"><a href="#games">Games</a><a href="privacy/">Privacy policies</a><a href="press/">Press kit</a><a href="mailto:hajbok.robert@gmail.com">Contact</a></span>
   </div>
 </footer>
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deluxe-software-solutions.github.io/sitemap.xml
