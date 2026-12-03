@@ -263,3 +263,10 @@ header.top.scrolled .bar { height: 54px; }
 .hero.has-phones { padding-bottom: 24px; }
 .hero.has-phones .phones { margin-top: 52px; }
 .hero.has-phones .stats { margin-top: 12px; }
+
+/* ---- Icon-only copy button ---- */
+.copy { justify-content: center; width: 54px; height: 54px; padding: 0; margin-left: 0; border-radius: 16px; }
+.copy svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.copy.fail { border-color: #ffb347; color: #ffb347; }
+.contactrow .copy { align-self: stretch; height: auto; width: 62px; }
+.copy svg { width: 24px; height: 24px; }

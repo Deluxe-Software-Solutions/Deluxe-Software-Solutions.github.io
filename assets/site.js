@@ -10,11 +10,22 @@
 
   // 2. "Copy email" buttons.
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
-    var label = btn.textContent;
+    var icon = btn.innerHTML;
+    var label = btn.getAttribute('aria-label') || 'Copy';
+    var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     var timer;
+    function reset() {
+      btn.innerHTML = icon;
+      btn.classList.remove('ok', 'fail');
+      btn.setAttribute('aria-label', label);
+      btn.removeAttribute('title');
+    }
     function done(ok) {
-      btn.textContent = ok ? 'Copied' : 'Select and copy';
+      btn.innerHTML = ok ? CHECK : icon;
       btn.classList.toggle('ok', ok);
+      btn.classList.toggle('fail', !ok);
+      btn.setAttribute('aria-label', ok ? 'Copied' : 'Copying was blocked: select the address and copy it');
+      btn.title = ok ? 'Copied' : 'Select the address and copy it';
       if (!ok) {
         // Copying was blocked: select the visible address so Ctrl+C or the share menu works.
         var mail = btn.parentNode && btn.parentNode.querySelector('.mail');
@@ -27,7 +38,7 @@
         }
       }
       clearTimeout(timer);
-      timer = setTimeout(function () { btn.textContent = label; btn.classList.remove('ok'); }, 1800);
+      timer = setTimeout(reset, 1800);
     }
     function fallback(text) {
       var ta = document.createElement('textarea');
