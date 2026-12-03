@@ -147,10 +147,15 @@
     .card, .btn { transition: none; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
   }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--text); color: #07060f; font-weight: 650; text-decoration: none; transition: top .15s; }
+  .skip:focus { top: 12px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; border-radius: 6px; }
+  footer a { display: inline-block; padding: 6px 0; }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <div class="aurora" aria-hidden="true"><div class="grid-bg"></div><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 
 <header class="top">
@@ -165,7 +170,7 @@
   </div>
 </header>
 
-<main>
+<main id="top">
   <div class="hero">
     <div class="wrap">
       <div>
