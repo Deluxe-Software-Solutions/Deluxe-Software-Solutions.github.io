@@ -270,3 +270,6 @@ header.top.scrolled .bar { height: 54px; }
 .copy.fail { border-color: #ffb347; color: #ffb347; }
 .contactrow .copy { align-self: stretch; height: auto; width: 62px; }
 .copy svg { width: 24px; height: 24px; }
+
+/* Platform availability */
+.tag.dim { border-style: dashed; color: var(--muted); }
