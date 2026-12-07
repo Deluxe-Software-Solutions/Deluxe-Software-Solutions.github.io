@@ -273,3 +273,9 @@ header.top.scrolled .bar { height: 54px; }
 
 /* Platform availability */
 .tag.dim { border-style: dashed; color: var(--muted); }
+
+/* "Out now": green with a checkmark instead of the pulsing dot */
+.tag.status.live { border-color: rgba(91,227,160,.55); background: rgba(91,227,160,.1); color: #5be3a0; }
+.tag.status.live::before { width: 14px; height: 14px; border-radius: 0; box-shadow: none; animation: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / contain no-repeat; }
